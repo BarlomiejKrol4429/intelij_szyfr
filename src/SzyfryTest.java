@@ -23,4 +23,24 @@ class SzyfryTest {
         Assertions.assertEquals("odemk", Szyfry.szyfruj("domek"));
     }
 
+    @Test
+    void szyfrujJezeliDanePodstawowe() {
+        Assertions.assertEquals("def", Szyfry.szyfrujCezarem("abc",3));
+    }
+    @Test
+    void szyfrujJezeliZawijanie() {
+        Assertions.assertEquals("abc", Szyfry.szyfrujCezarem("xyz", 3));
+    }
+    @Test
+    void szyfrujJezeliOdszyfrowanie() {
+        Assertions.assertEquals("abc", Szyfry.szyfrujCezarem("def", -3));
+    }
+    @Test
+    void szyfrujJezeliKluczWiekszyOdAlfabetu() {
+        Assertions.assertEquals("def", Szyfry.szyfrujCezarem("abc", 29));
+    }
+    @Test
+    void szyfrujJezeliSpacjaWTekscie() {
+        Assertions.assertEquals("cd ef", Szyfry.szyfrujCezarem("ab cd", 2));
+    }
 }
