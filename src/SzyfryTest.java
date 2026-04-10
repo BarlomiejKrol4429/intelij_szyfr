@@ -22,7 +22,7 @@ class SzyfryTest {
     void szyfrujJezeliNiepazystaIloscLiter() {
         Assertions.assertEquals("odemk", Szyfry.szyfruj("domek"));
     }
-
+    
     @Test
     void szyfrujJezeliDanePodstawowe() {
         Assertions.assertEquals("def", Szyfry.szyfrujCezarem("abc",3));

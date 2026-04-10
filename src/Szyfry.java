@@ -15,11 +15,17 @@ public class Szyfry {
 
     public static String szyfrujCezarem(String slowo, int key){
         String zaszyfrowaneSlowo = "";
-        ArrayList<Character> alphabet = new ArrayList<>();
-        for(char c = 'a'; c <= 'z'; c++){
-            alphabet.add(c);
-        }
+        String alphabet = "abcdefghijklmnopqrstuvwxyz";
 
+        for(char c : slowo.toCharArray()){
+            if(c == ' '){
+                zaszyfrowaneSlowo += c;
+            }else if(Character.isLetter(c)){
+                int index = alphabet.indexOf(c);
+                int new_index = (index + key) % 26;
+                zaszyfrowaneSlowo += alphabet.charAt(new_index);
+            }
+        }
 
         return zaszyfrowaneSlowo;
     }
